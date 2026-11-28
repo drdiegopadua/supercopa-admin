@@ -47,8 +47,8 @@ $('lo').addEventListener('click',function(){ss('sca_auth',null);ls('sca_auth',nu
 (function(){var s=ss('sca_auth')||ls('sca_auth');if(s){try{var a=JSON.parse(s);entrar(a.usuario,a.senha,!!ls('sca_auth'),true)}catch(e){}}})();
 
 /* ---------- navegação ---------- */
-var ICONS={telao:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',galeria:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',zap:'<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>',relatorios:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',painel:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',elencos:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 010 5.6M18 14.5c2 .6 3.5 2.6 3.5 5.5"/>',noticias:'<path d="M5 4h11v16H5zM16 8h3v12H8M8 8h5M8 12h5"/>',push:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/>',saude:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',premios:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8"/>',mais:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
-var TABS=[['painel','Painel'],['elencos','Elencos'],['noticias','Notícias'],['push','Push'],['saude','Saúde'],['premios','Prêmios'],['relatorios','Relatórios'],['zap','WhatsApp'],['chat','Chat'],['telao','Telão'],['galeria','Galeria'],['mais','Mais']];
+var ICONS={placar:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M7 10v4M17 10v4"/>',telao:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',galeria:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',zap:'<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>',relatorios:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',painel:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',elencos:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 010 5.6M18 14.5c2 .6 3.5 2.6 3.5 5.5"/>',noticias:'<path d="M5 4h11v16H5zM16 8h3v12H8M8 8h5M8 12h5"/>',push:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/>',saude:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',premios:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8"/>',mais:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+var TABS=[['painel','Painel'],['elencos','Elencos'],['noticias','Notícias'],['push','Push'],['saude','Saúde'],['premios','Prêmios'],['relatorios','Relatórios'],['zap','WhatsApp'],['chat','Chat'],['placar','Placar'],['telao','Telão'],['galeria','Galeria'],['mais','Mais']];
 var MAIN=['painel','elencos','noticias','zap'];
 var SVG=function(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+k+'</svg>'};
 var IMENU='<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>';
@@ -66,7 +66,7 @@ $('nav').addEventListener('click',function(e){var b=e.target.closest('button');i
 $('rf').addEventListener('click',function(){LOADED[TAB]=false;ir(TAB,true)});
 function ir(t,force){TAB=t;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.id==='t-'+t)});document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});var nm2=$('nmais');if(nm2)nm2.classList.toggle('on',MAIN.indexOf(t)<0);
  var nm=TABS.filter(function(x){return x[0]===t})[0][1];$('tt').firstChild.nodeValue=nm;ss('sca_tab',t);window.scrollTo(0,0);
- if(!LOADED[t]||force){LOADED[t]=true;var rb=$('rf');rb.classList.add('spin');Promise.resolve(({painel:pPainel,elencos:pElencos,noticias:pNoticias,push:pPush,saude:pSaude,premios:pPremios,relatorios:pRelatorios,zap:pZap,chat:pChat,telao:pTelao,galeria:pGaleria,mais:pMais})[t]()).catch(function(e){$('t-'+t).innerHTML='<div class="al er"><div><b>Erro</b>'+esc(e.message||e)+'</div></div>'}).then(function(){rb.classList.remove('spin');$('ts').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})})}}
+ if(!LOADED[t]||force){LOADED[t]=true;var rb=$('rf');rb.classList.add('spin');Promise.resolve(({painel:pPainel,elencos:pElencos,noticias:pNoticias,push:pPush,saude:pSaude,premios:pPremios,relatorios:pRelatorios,zap:pZap,chat:pChat,placar:pPlacar,telao:pTelao,galeria:pGaleria,mais:pMais})[t]()).catch(function(e){$('t-'+t).innerHTML='<div class="al er"><div><b>Erro</b>'+esc(e.message||e)+'</div></div>'}).then(function(){rb.classList.remove('spin');$('ts').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})})}}
 function iniciar(){var h=location.hash==='#zap';ir(h?'zap':(ss('sca_tab')||'painel'));zLiga()}
 
 /* ---------- PAINEL ---------- */
@@ -447,6 +447,42 @@ function pTelao(){
   };
   get('galeriaLista').then(function(d){telaoSecao(el,d.fotos||[]);telaoVideosSecao(el)});
  })}
+/* ---------- PLACAR (lançar resultado manual, ex.: quadra Anadir Barone) ---------- */
+var PL_TODAS=false;
+function pPlacar(){
+ var el=$('t-placar');el.innerHTML=skel();
+ return get('torneio',{modalidade:'volei'}).then(function(d){
+  var js=(d.jogos||[]).filter(function(j){return j.casaDefinida&&j.visitanteDefinida&&(PL_TODAS||/anadir/i.test(j.quadra||''))});
+  js.sort(function(a,b){return String(a.data||'9').localeCompare(String(b.data||'9'))||String(a.hora||'99').localeCompare(String(b.hora||'99'))});
+  var pend=js.filter(function(j){return j.status!=='finalizado'&&j.status!=='wo'}),fin=js.filter(function(j){return j.status==='finalizado'||j.status==='wo'});
+  var dm=function(x){return x?x.slice(8,10)+'/'+x.slice(5,7):''};
+  var card=function(j){
+   var p=j.parciais||[],v=function(i,k){return p[i]&&p[i][k]!=null?p[i][k]:''};
+   var ok=j.status==='finalizado'||j.status==='wo';
+   return '<div class="card" data-j="'+esc(j.id)+'"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>'+esc(j.casa)+' × '+esc(j.visitante)+'</b><small class="mut">'+esc(j.id)+' · '+dm(j.data)+' '+esc(j.hora||'')+'</small></div>'
+    +'<p class="mut" style="margin:4px 0 10px;font-size:12px">'+esc(j.quadra||'')+(ok?' · <b style="color:#16a34a">'+(j.status==='wo'?'W.O.':'Encerrado '+j.setsCasa+' × '+j.setsVisitante)+'</b>':j.status==='ao_vivo'?' · <b style="color:#dc2626">ao vivo</b>':'')+'</p>'
+    +'<div style="display:grid;grid-template-columns:1fr 64px 64px;gap:6px 8px;align-items:center;font-size:13px"><span></span><small class="mut" style="text-align:center">'+esc(j.casa).slice(0,10)+'</small><small class="mut" style="text-align:center">'+esc(j.visitante).slice(0,10)+'</small>'
+    +[0,1,2].map(function(i){return '<span style="font-weight:700">'+(i+1)+'º set'+(i===2?' <small class="mut">(se houver)</small>':'')+'</span><input type="number" inputmode="numeric" min="0" max="60" data-s="'+i+'a" value="'+v(i,'a')+'" style="padding:8px;border-radius:8px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font:inherit;text-align:center"><input type="number" inputmode="numeric" min="0" max="60" data-s="'+i+'b" value="'+v(i,'b')+'" style="padding:8px;border-radius:8px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font:inherit;text-align:center">'}).join('')+'</div>'
+    +'<div class="f" style="margin-top:10px"><span>W.O.</span><select data-wo><option value="">Ninguém faltou</option><option value="casa"'+(j.wo==='casa'?' selected':'')+'>'+esc(j.casa)+' faltou</option><option value="visitante"'+(j.wo==='visitante'?' selected':'')+'>'+esc(j.visitante)+' faltou</option><option value="ambos"'+(j.wo==='ambos'?' selected':'')+'>As duas faltaram</option></select></div>'
+    +'<div class="btns" style="margin-top:10px"><button class="btn" data-sv="'+esc(j.id)+'">'+(ok?'Corrigir resultado':'Salvar resultado')+'</button></div></div>';
+  };
+  el.innerHTML='<div class="sec"><h2>Placar dos jogos</h2><small>'+(PL_TODAS?'todas as quadras':'quadra Anadir Barone')+'</small></div>'
+   +'<div class="card"><p class="mut">Digite o placar de cada set e toque em Salvar. A classificação do site, do app e do telão atualiza na hora. O 3º set só se houver (vai a 15).</p><div class="btns" style="margin-top:8px"><button class="btn gh" id="pl-q">'+(PL_TODAS?'Mostrar só a Anadir Barone':'Mostrar todas as quadras')+'</button></div></div>'
+   +'<div class="sec"><h2>A lançar</h2><small>'+pend.length+' jogo(s)</small></div>'+(pend.length?pend.map(card).join(''):'<div class="card"><p class="empty">Nenhum jogo pendente.</p></div>')
+   +'<div class="sec"><h2>Encerrados</h2><small>'+fin.length+' jogo(s)</small></div>'+(fin.length?fin.map(card).join(''):'<div class="card"><p class="empty">Nenhum jogo encerrado ainda.</p></div>');
+  $('pl-q').onclick=function(){PL_TODAS=!PL_TODAS;pPlacar()};
+  el.querySelectorAll('[data-sv]').forEach(function(b){b.onclick=function(){
+   var c=b.closest('[data-j]'),wo=c.querySelector('[data-wo]').value,parc=[];
+   [0,1,2].forEach(function(i){var a=c.querySelector('[data-s="'+i+'a"]').value,bb=c.querySelector('[data-s="'+i+'b"]').value;if(a!==''&&bb!=='')parc.push({a:+a,b:+bb})});
+   if(!wo&&parc.length<2)return toast('Informe pelo menos 2 sets',1);
+   b.disabled=true;b.textContent='Salvando…';
+   post('lancarResultado',{modalidade:'volei',id:b.dataset.sv,parciais:wo?[]:parc,wo:wo||null}).then(function(r){
+    if(!r||!r.ok){b.disabled=false;b.textContent='Salvar resultado';return toast((r&&r.erro)||'Erro ao salvar',1)}
+    toast('Resultado salvo');pPlacar();
+   }).catch(function(){b.disabled=false;b.textContent='Salvar resultado';toast('Sem conexão',1)});
+  }});
+ });
+}
 function pChat(){
  var el=$('t-chat');el.innerHTML=skel();
  return get('chat').then(function(d){
