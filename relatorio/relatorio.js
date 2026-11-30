@@ -8,21 +8,25 @@ var N = function (n) { return Math.round(+n || 0).toLocaleString('pt-BR'); };
 var R = function (n) { return 'R$ ' + N(n); };
 var C = function (n) { return n >= 1e6 ? (n / 1e6).toFixed(2).replace('.', ',') + ' mi' : n >= 1e3 ? N(n / 1e3) + ' mil' : N(n); };
 var FOTO = function (n) { return SITE + 'galeria/f-' + String(n).padStart(2, '0') + '.webp'; };
+/* fotos oficiais da edição 2026 (pasta fotos2026/, NN.webp = grande, tNN.webp = miniatura) */
+var F26B = 'https://drdiegopadua.github.io/supercopa-admin/relatorio/fotos2026/';
+var F26 = function (n) { return F26B + String(n).padStart(2, '0') + '.webp'; };
+var NOVAS = []; for (var i26 = 1; i26 <= 20; i26++) NOVAS.push({ f: F26(i26), t: F26B + 't' + String(i26).padStart(2, '0') + '.webp' });
 /* ---------- fotos do relatório: cada lugar tem um código, um tamanho (mm) e pode ser trocado/enquadrado no editor ---------- */
 var SLOTS = {
-  inicio:   { n: 'Capa', w: 184.1, h: 210, src: SITE + 'novo/fotos/inicio.webp', k: 'capa', nota: 'O lado esquerdo fica coberto pelo azul e pelo título: deixe os rostos à direita.' },
-  historia: { n: 'Abertura · A Supercopa', w: 297, h: 210, src: SITE + 'novo/fotos/historia.webp', k: 'bg', nota: 'Ocupa a página inteira, esmaecida ao fundo.' },
-  f10:      { n: 'Quem somos (arco)', w: 92, h: 170, src: FOTO(10), k: 'arco', nota: 'Os cantos de cima são arredondados: mantenha o rosto no centro.' },
-  f21:      { n: 'Linha do tempo (faixa lateral)', w: 48, h: 210, src: FOTO(21), k: '', nota: 'Faixa vertical estreita na lateral direita.' },
-  jogos:    { n: 'Abertura · As edições em números', w: 297, h: 210, src: SITE + 'novo/fotos/jogos.webp', k: 'bg', nota: 'Ocupa a página inteira, esmaecida ao fundo.' },
-  f14:      { n: 'Edições em números (foto do rodapé)', w: 120, h: 50, src: FOTO(14), k: '', nota: 'Faixa baixa e larga: enquadre rostos no meio.' },
-  galeria:  { n: 'Abertura · Alcance e audiência', w: 297, h: 210, src: SITE + 'novo/fotos/galeria.webp', k: 'bg', nota: 'Ocupa a página inteira, esmaecida ao fundo.' },
-  times:    { n: 'Abertura · Impacto na cidade', w: 297, h: 210, src: SITE + 'novo/fotos/times.webp', k: 'bg', nota: 'Ocupa a página inteira, esmaecida ao fundo.' },
-  f29:      { n: 'Impacto na cidade (foto larga)', w: 265, h: 62, src: FOTO(29), k: '', nota: 'Faixa larga e baixa no rodapé da página.' },
-  destaque: { n: 'Abertura · Edição 2026', w: 297, h: 210, src: SITE + 'novo/fotos/destaque.webp', k: 'bg', nota: 'Ocupa a página inteira, esmaecida ao fundo.' }
+  inicio:   { n: 'Capa', w: 184.1, h: 210, src: F26(18), k: 'capa', nota: 'O lado esquerdo fica coberto pelo azul e pelo título: deixe os rostos à direita.' },
+  historia: { n: 'Abertura · A Supercopa', w: 297, h: 210, src: F26(17), k: 'bg', nota: 'Ocupa a página inteira, esmaecida ao fundo.' },
+  f10:      { n: 'Quem somos (arco)', w: 92, h: 170, src: F26(4), k: 'arco', nota: 'Os cantos de cima são arredondados: mantenha o rosto no centro.' },
+  f21:      { n: 'Linha do tempo (faixa lateral)', w: 48, h: 210, src: F26(6), k: '', nota: 'Faixa vertical estreita na lateral direita.' },
+  jogos:    { n: 'Abertura · As edições em números', w: 297, h: 210, src: F26(2), k: 'bg', nota: 'Ocupa a página inteira, esmaecida ao fundo.' },
+  f14:      { n: 'Edições em números (foto do rodapé)', w: 120, h: 50, src: F26(7), k: '', nota: 'Faixa baixa e larga: enquadre rostos no meio.' },
+  galeria:  { n: 'Abertura · Alcance e audiência', w: 297, h: 210, src: F26(20), k: 'bg', nota: 'Ocupa a página inteira, esmaecida ao fundo.' },
+  times:    { n: 'Abertura · Impacto na cidade', w: 297, h: 210, src: F26(13), k: 'bg', nota: 'Ocupa a página inteira, esmaecida ao fundo.' },
+  f29:      { n: 'Impacto na cidade (foto larga)', w: 265, h: 62, src: F26(12), k: '', nota: 'Faixa larga e baixa no rodapé da página.' },
+  destaque: { n: 'Abertura · Edição 2026', w: 297, h: 210, src: F26(1), k: 'bg', nota: 'Ocupa a página inteira, esmaecida ao fundo.' }
 };
 var OV = {};
-window.RV = { SLOTS: SLOTS, SITE: SITE, API: API, get: function () { return OV; }, set: function (o) { OV = o || {}; } };
+window.RV = { SLOTS: SLOTS, SITE: SITE, API: API, NOVAS: NOVAS, get: function () { return OV; }, set: function (o) { OV = o || {}; } };
 /* estilo da imagem com enquadramento: x,y (0-100) = ponto focal; z = aproximação (1 a 4) */
 var imgEstilo = function (o) { if (!o) return ''; var z = Math.max(1, +o.z || 1), x = o.x == null ? 50 : +o.x, y = o.y == null ? 50 : +o.y;
   return 'inset:auto;width:' + (z * 100) + '%;height:' + (z * 100) + '%;left:' + (-(z - 1) * x) + '%;top:' + (-(z - 1) * y) + '%;object-position:' + x + '% ' + y + '%'; };
@@ -40,7 +44,7 @@ var ALCANCE = [5000, 150000, 340000, 580000, 880000];
 var KM = { 'Afonso Cláudio': 0, 'Castelo': 90, 'Cachoeiro de Itapemirim': 125, 'Venda Nova do Imigrante': 50, 'Santa Maria de Jetibá': 80, 'Vitória': 125, 'Vila Velha': 135, 'Serra': 115, 'Itabaiana': 150, 'Itaperuna': 330, 'Atílio Vivácqua': 150, 'Manhuaçu': 180, 'Baixo Guandu': 160, 'Aracruz': 170, 'Colatina': 130, 'São Paulo': 950 };
 var C23 = ['Vitória', 'Serra', 'Vila Velha', 'Itabaiana', 'Itaperuna', 'Cachoeiro de Itapemirim', 'Atílio Vivácqua'];
 var CID = { 2021: ['Afonso Cláudio', 'Castelo', 'Cachoeiro de Itapemirim', 'Venda Nova do Imigrante', 'Santa Maria de Jetibá'], 2022: ['Vitória', 'Vila Velha', 'Cachoeiro de Itapemirim', 'Venda Nova do Imigrante'], 2023: C23, 2024: C23.concat(['Manhuaçu']), 2025: C23.concat(['Manhuaçu']), 2026: ['Baixo Guandu', 'Afonso Cláudio', 'Aracruz', 'Colatina', 'Itaperuna', 'Vitória', 'Serra', 'Cachoeiro de Itapemirim', 'São Paulo'] };
-var CAMP = [['2021', 'Vôlei VNI', 'Venda Nova do Imigrante/ES', 'Vôlei'], ['2022', 'RPB Vôlei', 'Cachoeiro de Itapemirim/ES', 'Vôlei'], ['2023', 'Equipe UVI', 'Itaperuna/RJ', 'Vôlei'], ['2024', 'Liverpool Vôlei', 'Grande Vitória/ES', 'Vôlei'], ['2025', 'ES Vôlei', 'Grande Vitória/ES', 'Vôlei'], ['2026', 'São Pedro', 'Espírito Santo', 'Basquete · 1ª edição']];
+var CAMP = [['2021', 'Vôlei VNI', 'Venda Nova do Imigrante/ES', 'Vôlei'], ['2022', 'RPB Vôlei', 'Cachoeiro de Itapemirim/ES', 'Vôlei'], ['2023', 'Equipe UVI', 'Itaperuna/RJ', 'Vôlei'], ['2024', 'Liverpool Vôlei', 'Grande Vitória/ES', 'Vôlei'], ['2025', 'ES Vôlei', 'Grande Vitória/ES', 'Vôlei'], ['2026', 'Equipe UVI', 'Itaperuna/RJ', 'Vôlei · 6ª edição'], ['2026', 'São Pedro', 'Espírito Santo', 'Basquete · 1ª edição']];
 var PREM = { alim: 85, hosp: 90, noites: 1, gas: 6.3, kml: 10, carros: 4, dias: 2 };
 var PARC = [['Realização', 'l', [['prefeitura-afonso-claudio', 'Prefeitura de Afonso Cláudio']]], ['Patrocinador Master', 'l', [['coroa-instituto', 'Coroa Instituto']]], ['Patrocinadores Prata', '', [['planet-sports', 'Planet Sports'], ['acai-do-diego', 'Açaí do Diego'], ['casa-homem-do-campo', 'Casa Homem do Campo'], ['sicredi', 'Sicredi'], ['express-pizzas-e-lanches', 'Express Pizzas e Lanches'], ['izi-internet', 'IZI Internet']]], ['Patrocinador Bronze', '', [['prato-fino', 'Prato Fino'], ['restaurante-do-marcao', 'Restaurante do Marcão'], ['elite-suplementos', 'Elite Suplementos'], ['jacare-fotografia', 'Jacaré Fotografia'], ['laboratorio-cda', 'Laboratório CDA']]], ['Apoio', '', [['basquetebol-das-montanhas', 'Basquetebol das Montanhas'], ['instituto-cultural-das-montanhas', 'Instituto Cultural das Montanhas']]]];
 var NOMEPARC = {}; PARC.forEach(function (g) { g[2].forEach(function (x) { NOMEPARC[x[0]] = x[1]; }); });
@@ -122,7 +126,7 @@ function montar(D) {
     return '<div class="rv-in"><h1 class="rv-h">Cidades que já vieram</h1><div style="display:grid;grid-template-columns:105mm 1fr;gap:12mm"><div><p>O campeonato cresce também no mapa: foram <b>' + tot.cid + ' cidades</b> com equipes ao longo das seis edições, do interior do Espírito Santo à Grande Vitória, e ainda Itaperuna (RJ), Manhuaçu (MG) e São Paulo (SP) em 2026.</p><div class="rv-h2" style="margin-top:4mm">Cidades por edição</div>' + bars(ANOS.map(function (a, i) { return { l: a, v: CID[a].length, hi: i === 5 }; }), { h: 50 }) + '</div><div>' +
       ANOS.slice().reverse().map(function (a) { return '<div style="margin-bottom:4mm"><div class="rv-h2" style="margin-bottom:1mm">' + a + '</div><div class="rv-chips">' + CID[a].map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div></div>'; }).join('') + '</div></div></div>'; } });
   add({ sec: S2, titulo: 'Campeões', html: function () {
-    return '<div class="rv-blob" style="width:330mm;height:330mm;left:-10mm;top:-60mm;opacity:.7"></div><div class="rv-in"><h1 class="rv-h">Hall da fama</h1><p style="width:200mm">Seis edições, seis campeões. Cada nome abaixo entrou para a história da Supercopa.</p><div class="rv-champ" style="margin-top:6mm">' + CAMP.map(function (c) { return '<div class="c"><div class="y">' + c[0] + '</div><div class="t">' + esc(c[1]) + '</div><div class="d">' + esc(c[2]) + '<br>' + esc(c[3]) + '</div></div>'; }).join('') + '</div></div><div class="rv-nota">O título do vôlei de 2026 será decidido em 28 e 29 de novembro, em Afonso Cláudio.</div>'; } });
+    return '<div class="rv-blob" style="width:330mm;height:330mm;left:-10mm;top:-60mm;opacity:.7"></div><div class="rv-in"><h1 class="rv-h">Hall da fama</h1><p style="width:200mm">Seis edições e sete títulos: o vôlei todos os anos e, em 2026, também o basquete. Cada nome abaixo entrou para a história da Supercopa.</p><div class="rv-champ" style="margin-top:6mm;grid-template-columns:repeat(4,1fr)">' + CAMP.map(function (c) { return '<div class="c"><div class="y">' + c[0] + '</div><div class="t">' + esc(c[1]) + '</div><div class="d">' + esc(c[2]) + '<br>' + esc(c[3]) + '</div></div>'; }).join('') + '</div></div><div class="rv-nota">O título do vôlei de 2026 será decidido em 28 e 29 de novembro, em Afonso Cláudio.</div>'; } });
 
   /* Alcance e audiência */
   var S3 = 'Alcance e audiência';
@@ -167,9 +171,30 @@ function montar(D) {
   add({ sec: S5, titulo: 'Equipes de 2026', html: function () {
     var ts = D.times || [];
     var cad = D.cad;
-    return arco([210, 100, 170]) + '<div class="rv-in"><h1 class="rv-h">Equipes confirmadas no vôlei</h1><p style="width:210mm">O vôlei de 2026 acontece em 28 e 29 de novembro, em Afonso Cláudio, com 12 equipes de ' + (CID[2026].length) + ' cidades.</p>' +
+    return arco([210, 100, 170]) + '<div class="rv-in"><h1 class="rv-h">Equipes confirmadas no vôlei</h1><p style="width:210mm">O vôlei de 2026 foi disputado em 28 e 29 de novembro, em Afonso Cláudio, com 12 equipes de ' + (CID[2026].length) + ' cidades. A Equipe UVI venceu o ES Vôlei na final e é a campeã.</p>' +
       (ts.length ? '<div class="rv-esc" style="margin-top:5mm">' + ts.map(function (t) { return '<div>' + (t.escudo ? '<img src="' + esc(/^http/.test(t.escudo) ? t.escudo : SITE + t.escudo) + '" alt="" onerror="this.remove()">' : '') + esc(t.nome) + '<br><span style="font-weight:500;color:#5b6788">' + esc(String(t.cidade || '').replace(/ - [A-Z]{2}$/, '')) + '</span></div>'; }).join('') + '</div>' : '') +
       (cad && cad.pct >= 50 ? '<div class="rv-card" style="margin-top:6mm"><div class="rv-h2">Cadastro de atletas</div><div class="rv-cols" style="gap:8mm"><div class="rv-kpi" style="background:#fff"><div class="n">' + N(cad.atletas) + '</div><div class="l">atletas cadastrados</div><p>meta: ' + N(cad.meta) + ' vagas (14 por equipe)</p></div><div class="rv-kpi" style="background:#fff"><div class="n">' + cad.pct + '%</div><div class="l">das vagas preenchidas</div><p>prazo até 27 de novembro</p></div></div></div>' : '') + '</div>'; } });
+
+  if (D.av && D.av.length) add({ sec: S5, titulo: 'Avaliação dos participantes', cor: '#0b2a8f', html: function () {
+    var L = D.av, md = function (a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : null; }, f1 = function (v) { return v == null ? '—' : v.toFixed(1).replace('.', ','); };
+    var IT = [['organizacao', 'Organização geral'], ['comunicacao', 'Comunicação'], ['acolhimento', 'Acolhimento'], ['alojamento', 'Alojamento'], ['arbitragem', 'Arbitragem'], ['video_check', 'Vídeo check'], ['formato', 'Formato'], ['app_site', 'App e site'], ['transmissao', 'Transmissão'], ['bebidas_coroa', 'Bebidas da Coroa'], ['pizzaria_express', 'Pizzaria Express']];
+    var it = IT.map(function (x) { var v = L.map(function (r) { return r[x[0]]; }).filter(function (y) { return y != null; }); return { l: x[1], v: md(v) }; }).filter(function (x) { return x.v != null; });
+    var nt = L.map(function (r) { return r.nota_geral; }).filter(function (v) { return v != null; }), pr = nt.filter(function (v) { return v >= 9; }).length, de = nt.filter(function (v) { return v <= 6; }).length;
+    var nps = nt.length ? Math.round((pr - de) / nt.length * 100) : 0, est = {}; L.forEach(function (r) { if (r.melhor_estrutura) est[r.melhor_estrutura] = (est[r.melhor_estrutura] || 0) + 1; });
+    var top1 = est['Sim, a melhor'] || 0, top3 = top1 + (est['Top 2'] || 0) + (est['Top 3'] || 0);
+    var EST = ['Sim, a melhor', 'Top 2', 'Top 3', 'Top 5', 'Top 10'], cores = ['#0b2a8f', '#1b52e0', '#22c3ee', '#93c5fd', '#cbd5e1'];
+    var parts = EST.map(function (k, i) { return { v: est[k] || 0, cor: cores[i] }; });
+    return arco([200, 100, 170]) + '<div class="rv-in"><h1 class="rv-h">A Supercopa pela voz de quem jogou</h1><p style="width:230mm">Representantes, atletas e comissões técnicas avaliaram a edição 2026 em um formulário anônimo. As notas vão de 1 a 5 estrelas; a média de cada item considera só quem usou o serviço.</p>'
+      + '<div class="rv-cols-4" style="margin-top:5mm">' + [[L.length, 'avaliações recebidas', 'representantes e atletas'], [f1(md(nt)), 'nota geral', 'média de 0 a 10'], [nps, 'NPS', pr + ' notas 9–10 · ' + de + ' notas 0–6'], [Math.round(top3 / L.length * 100) + '%', 'veem a estrutura no top 3', Math.round(top1 / L.length * 100) + '% dizem que é a melhor do ES']].map(function (k) { return '<div class="rv-kpi"><div class="n">' + k[0] + '</div><div class="l">' + k[1] + '</div><p>' + k[2] + '</p></div>'; }).join('') + '</div>'
+      + '<div style="display:grid;grid-template-columns:1fr 92mm;gap:12mm;margin-top:7mm"><div><div class="rv-h2">Notas por item (1 a 5 estrelas)</div>' + barrasH(it.sort(function (a, b) { return b.v - a.v; }), function (v) { return f1(v) + ' ★'; }) + '</div>'
+      + '<div><div class="rv-h2">A estrutura é a melhor do ES?</div><div style="display:flex;gap:5mm;align-items:center">' + donut(parts, 34, Math.round(top1 / L.length * 100) + '%') + '<div style="font-size:8.5pt">' + EST.map(function (k, i) { var c = est[k] || 0; return '<div style="display:flex;align-items:center;gap:2mm;margin:1.2mm 0"><i style="width:3mm;height:3mm;border-radius:1mm;background:' + cores[i] + ';display:inline-block"></i><b style="min-width:22mm">' + k + '</b>' + Math.round(c / L.length * 100) + '%</div>'; }).join('') + '</div></div></div></div></div>';
+  } });
+
+  var avCm = function (k) { return (D.av || []).filter(function (r) { return r[k] && String(r[k]).trim().length > 3; }).map(function (r) { return r[k]; }); };
+  if (D.av && (avCm('positivos').length || avCm('negativos').length)) add({ sec: S5, titulo: 'O que disseram', cor: '#0b2a8f', html: function () {
+    var col = function (t, l, cor) { return '<div class="rv-card" style="--c:' + cor + '"><div class="rv-h2">' + t + ' <span style="color:var(--mut);font-weight:600">(' + l.length + ')</span></div>' + l.slice(0, 9).map(function (x) { return '<p style="margin:2.4mm 0;font-size:8.8pt;line-height:1.4;border-left:.8mm solid ' + cor + ';padding-left:3mm">“' + esc(String(x).slice(0, 260)) + (String(x).length > 260 ? '…' : '') + '”</p>'; }).join('') + (l.length > 9 ? '<p class="rv-small" style="margin-top:3mm">+ ' + (l.length - 9) + ' comentários no painel</p>' : '') + '</div>'; };
+    return '<div class="rv-in"><h1 class="rv-h">O que disseram</h1><p style="width:230mm">Comentários livres do formulário de avaliação, sem identificação.</p><div class="rv-cols" style="margin-top:5mm;align-items:start">' + col('Pontos positivos', avCm('positivos'), '#16a34a') + col('Pontos a melhorar', avCm('negativos'), '#e5484d') + '</div></div>';
+  } });
 
   /* Parceiros */
   var S6 = 'Parceiros';
@@ -194,7 +219,7 @@ function montar(D) {
 /* ---------- dados ao vivo ---------- */
 function carregar() {
   var D = { acc: {} };
-  return Promise.all([safe(get('count_acessos_site')), safe(get('count_acessos')), safe(get('count_installs')), safe(get('ranking_quiz')), safe(get('acessos_log')), safe(get('patrocinio_stats')), safe(get('timesPublicos')), safe(get('atletasTodos')), safe(get('statusCadastroEquipes'))]).then(function (r) {
+  return Promise.all([safe(get('count_acessos_site')), safe(get('count_acessos')), safe(get('count_installs')), safe(get('ranking_quiz')), safe(get('acessos_log')), safe(get('patrocinio_stats')), safe(get('timesPublicos')), safe(get('atletasTodos')), safe(get('statusCadastroEquipes')), safe(get('avaliacao'))]).then(function (r) {
     D.acc = { siteTotal: r[0] && r[0].total, appTotal: r[1] && r[1].total, instal: r[2] && r[2].total, quiz: r[3] && r[3].ranking ? r[3].ranking.length : null };
     var log = (r[4] && r[4].log) || [], m = {}; log.forEach(function (x) { var k = String(x.data).slice(0, 7); m[k] = m[k] || { a: 0, b: 0 }; if (x.plataforma === 'app') m[k].b++; else m[k].a++; });
     var MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -204,6 +229,7 @@ function carregar() {
     D.times.forEach(function (t) { if (/^ct das montanhas$/i.test(t.nome)) t.escudo = 'novo/escudos/ct-das-montanhas.png'; if (/^uni[aã]o v[oô]lei$/i.test(t.nome)) t.escudo = 'novo/escudos/uniao-volei.png'; });
     var at = (r[7] && r[7].atletas) || [], st = (r[8] && r[8].equipes) || [];
     if (st.length) { var na = at.filter(function (a) { return !a.tipo || /^atleta$/i.test(a.tipo); }).length, meta = st.length * 14; D.cad = { atletas: na, meta: meta, pct: Math.round(na / meta * 100) }; }
+    D.av = ((r[9] && r[9].respostas) || []).filter(function (x) { return x.perfil !== 'TESTE'; });
     return D;
   });
 }
@@ -213,9 +239,9 @@ function iniciar() {
   document.body.classList.toggle('pdf', pdf);
   var host = document.getElementById('rv'); host.innerHTML = '<div class="rv-wrap"><p style="color:#fff;text-align:center;padding:40px">Reunindo os números...</p></div>';
   Promise.all([carregar(), safe(get('relatorioFotos'))]).then(function (rr) {
-    var D = rr[0], sv = rr[1] && rr[1].slots; if (!sv) { try { sv = JSON.parse(localStorage.getItem('rv_fotos') || 'null'); } catch (e) { sv = null; } } OV = sv || {};
+    var D = rr[0], sv = rr[1] && rr[1].slots; if (!sv) { try { sv = JSON.parse(localStorage.getItem('rv_fotos26') || 'null'); } catch (e) { sv = null; } } OV = sv || {};
     host.innerHTML = '<div class="rv-wrap">' + montar(D) + '</div>';
-    var go = function () { window.__pronto = true; if (q.get('print') === '1') setTimeout(function () { window.print(); }, 600); };
+    var go = function () { window.__pronto = true; if (q.get('fotos') === '1' && window.rvFotos && !window.__fotosAberto) { window.__fotosAberto = true; window.rvFotos(); } if (q.get('print') === '1') setTimeout(function () { window.print(); }, 600); };
     var imgs = [].slice.call(document.images).filter(function (i) { return !i.complete; });
     if (!imgs.length) return go();
     var left = imgs.length, fim = function () { if (--left <= 0) go(); };

@@ -8,7 +8,7 @@ function auth() { try { var a = sessionStorage.getItem('sca_auth') || localStora
 function post(a, d) { return fetch(RV.API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ acao: a }, d || {})) }).then(function (r) { return r.json(); }); }
 function galeria() {
   if (GAL) return Promise.resolve(GAL);
-  var S = RV.SITE, list = [];
+  var S = RV.SITE, list = (RV.NOVAS || []).map(function (x) { return { f: x.f, t: x.t, n: true }; });
   return Promise.all([
     fetch(S + 'galeria/galeria.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
     fetch(RV.API + '?action=galeriaLista', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
@@ -52,7 +52,7 @@ function escolher(id) {
   galeria().then(function (g) {
     var pg = m.querySelector('#edPg'), def = RV.SLOTS[id].src;
     var itens = [{ f: def, t: def, o: true }].concat(g);
-    pg.innerHTML = itens.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + (x.o ? '<span>Original</span>' : '') + '<img loading="lazy" alt="" src="' + esc(x.t) + '"></button>'; }).join('');
+    pg.innerHTML = itens.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + (x.o ? '<span>Atual</span>' : x.n ? '<span style="background:#f4c542;color:#0b2a8f">2026</span>' : '') + '<img loading="lazy" alt="" src="' + esc(x.t) + '"></button>'; }).join('');
     pg.onclick = function (e) { var b = e.target.closest('button[data-i]'); if (!b) return; var x = itens[+b.dataset.i]; W[id] = { src: x.f, x: 50, y: 50, z: 1 }; pinta(id); m.remove(); };
   });
 }
@@ -80,11 +80,11 @@ function fechar() { if (painel) painel.remove(); painel = null; document.body.cl
 function salvar() {
   var msg = painel.querySelector('#edMsg'), a = auth(), u = painel.querySelector('#edU'), p = painel.querySelector('#edP');
   if (!a && u && u.value && p.value) a = { usuario: u.value.trim(), senha: p.value };
-  var local = function (txt) { try { localStorage.setItem('rv_fotos', JSON.stringify(W)); } catch (e) {} msg.textContent = txt; setTimeout(function () { location.reload(); }, 900); };
+  var local = function (txt) { try { localStorage.setItem('rv_fotos26', JSON.stringify(W)); } catch (e) {} msg.textContent = txt; setTimeout(function () { location.reload(); }, 900); };
   if (!a) { msg.textContent = 'Informe usuário e senha da organização para salvar.'; painel.querySelector('#edLg').style.display = ''; return; }
   msg.textContent = 'Salvando…';
   post('relatorioFotosSalvar', { auth: a, slots: W }).then(function (r) {
-    if (r && r.ok) { try { localStorage.removeItem('rv_fotos'); } catch (e) {} msg.textContent = 'Salvo! Atualizando o relatório…'; setTimeout(function () { location.reload(); }, 700); }
+    if (r && r.ok) { try { localStorage.removeItem('rv_fotos26'); } catch (e) {} msg.textContent = 'Salvo! Atualizando o relatório…'; setTimeout(function () { location.reload(); }, 700); }
     else msg.textContent = (r && r.erro) || 'Não foi possível salvar.';
   }).catch(function () { local('Sem conexão com o servidor: escolhas salvas só neste aparelho.'); });
 }
