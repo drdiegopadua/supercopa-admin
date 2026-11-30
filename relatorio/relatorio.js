@@ -225,6 +225,13 @@ function carregar() {
     var MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
     D.meses = Object.keys(m).sort().slice(-8).map(function (k) { return { l: MS[+k.slice(5) - 1] + '/' + k.slice(2, 4), a: m[k].a, b: m[k].b }; });
     D.pat = r[5] && r[5].ok ? r[5] : null;
+    var FORA = ['prefeitura-afonso-claudio'], soma = function (l) { return l.reduce(function (t, x) { return t + (+x.n || 0); }, 0); };
+    if (D.pat) {
+      var pf = (D.pat.porPatrocinador || []).filter(function (x) { return FORA.indexOf(x.patrocinador) >= 0; }).reduce(function (t, x) { return t + (+x.n || 0); }, 0);
+      D.pat.porPatrocinador = (D.pat.porPatrocinador || []).filter(function (x) { return FORA.indexOf(x.patrocinador) < 0; }); D.pat.total = soma(D.pat.porPatrocinador);
+      if (D.pat.telao) { var tf = (D.pat.telao.porPatrocinador || []).filter(function (x) { return FORA.indexOf(x.patrocinador) >= 0; }); D.pat.telao.porPatrocinador = (D.pat.telao.porPatrocinador || []).filter(function (x) { return FORA.indexOf(x.patrocinador) < 0; }); D.pat.telao.total = soma(D.pat.telao.porPatrocinador); if (tf.length && D.pat.telao.porLocal && D.pat.telao.porLocal['telao-tela'] != null) D.pat.telao.porLocal['telao-tela'] = Math.max(0, D.pat.telao.porLocal['telao-tela'] - soma(tf)); }
+      if (pf && D.pat.porPlataforma) { var pl = D.pat.porPlataforma, tot = soma(pl); if (tot > D.pat.total) { var exc = tot - D.pat.total, tl = (D.pat.telao && D.pat.telao.total) || 0, te = pl.filter(function (x) { return x.plataforma === 'telao'; })[0]; if (te) { exc -= Math.max(0, te.n - tl); te.n = tl; } var ap = pl.filter(function (x) { return x.plataforma === 'app'; })[0]; if (ap && exc > 0) ap.n = Math.max(0, ap.n - exc); } }
+    }
     D.times = (r[6] && r[6].times) || [];
     D.times.forEach(function (t) { if (/^ct das montanhas$/i.test(t.nome)) t.escudo = 'novo/escudos/ct-das-montanhas.png'; if (/^uni[aã]o v[oô]lei$/i.test(t.nome)) t.escudo = 'novo/escudos/uniao-volei.png'; });
     var at = (r[7] && r[7].atletas) || [], st = (r[8] && r[8].equipes) || [];
