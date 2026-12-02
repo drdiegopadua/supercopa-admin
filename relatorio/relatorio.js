@@ -277,7 +277,7 @@ function montar(D) {
   add({ tipo: 'fim', html: function () { return '<div class="orb" style="width:180mm;height:180mm;left:-50mm;top:-60mm"></div><div class="orb" style="width:120mm;height:120mm;right:-30mm;bottom:-40mm"></div><div style="position:relative"><img src="' + SITE + 'novo/logo-branco.png" alt=""><div class="m">Obrigado a todos<br>que fazem a Supercopa</div><div class="u">supercopaafc.com.br · @supercopaafc</div></div>'; } });
 
   var soPatro = new URLSearchParams(location.search).get('patro');
-  if (soPatro) P = P.filter(function (o) { return o.tipo === 'capa' || o.tipo === 'fim' || o.titulo === 'A maior do Espírito Santo' || o.titulo === 'A melhor estrutura do Espírito Santo' || o.slug === soPatro; });
+  if (soPatro) P = P.filter(function (o) { return o.tipo === 'capa' || o.tipo === 'fim' || o.titulo === 'A maior do Espírito Santo' || o.titulo === 'Avaliação dos atletas' || o.slug === soPatro; });
   /* numeração e índice */
   var corpo = ''; var grupos = []; var cur = null;
   P.forEach(function (o, i) { o.n = i + 1; if (o.tipo === 'div') { cur = { t: o.sec, itens: [], cor: o.cor || '#1b52e0' }; grupos.push(cur); } else if (o.titulo && cur) cur.itens.push([o.titulo, o.n]); });
