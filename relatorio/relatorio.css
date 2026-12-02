@@ -29,9 +29,10 @@ body{margin:0;background:#5d6683;padding:24px 0;font-family:'Barlow','Segoe UI',
 .rv-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rv-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:6mm 3mm 2mm;font-size:7.5pt;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 /* capa */
-.rv-capa{background:linear-gradient(120deg,#071a5c 0%,#0b2a8f 40%,#1b52e0 72%,#22c3ee 100%);color:#fff}
+.rv-capa{background:#0b2a8f;color:#fff}
+.rv-capa .rv-maior{display:inline-block;margin-top:7mm;background:#f5b800;color:#0b2a8f;font:800 15pt/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:2.6mm 5mm;border-radius:2mm;max-width:118mm}
 .rv-capa .rv-ph{position:absolute;right:0;top:0;bottom:0;width:62%;border-radius:0;background:transparent}
-.rv-capa .rv-ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b2a8f 0%,rgba(11,42,143,.6) 26%,rgba(11,42,143,0) 62%)}
+.rv-capa .rv-ph::after{content:'';position:absolute;inset:-1px;background:linear-gradient(90deg,#0b2a8f 0%,#0b2a8f 4%,rgba(11,42,143,.6) 30%,rgba(11,42,143,0) 62%)}
 .rv-capa .tit{position:absolute;left:16mm;top:50mm;z-index:2}
 .rv-capa .tit .k{font:700 10pt 'Barlow';letter-spacing:.35em;text-transform:uppercase;opacity:.85;margin-bottom:5mm}
 .rv-capa .tit .a{font-family:'Barlow Condensed';font-size:46pt;font-weight:800;line-height:1;text-transform:uppercase}
