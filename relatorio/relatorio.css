@@ -143,3 +143,4 @@ body.ed-on{overflow:hidden}
 .ed-pg{overflow:auto;padding:0 12px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.ed-pg button{position:relative;padding:0;border:2px solid transparent;background:#000;cursor:pointer;aspect-ratio:1;overflow:hidden;border-radius:8px}
 .ed-pg button:hover{border-color:#ffd34d}.ed-pg img{width:100%;height:100%;object-fit:cover}.ed-pg span{position:absolute;left:4px;top:4px;background:#ffd34d;color:#0b1a55;font:800 10px sans-serif;padding:2px 6px;border-radius:5px;z-index:1}
 @media print{.ed-bg,.ed-pick{display:none!important}}
+.rv-selo{display:inline-block;background:#f5b800;color:#0b2a8f;font:800 10pt 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:2.2mm 4mm;border-radius:2mm}
