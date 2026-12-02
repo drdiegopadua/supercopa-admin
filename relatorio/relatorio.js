@@ -252,7 +252,32 @@ function montar(D) {
   var cotas = PARC.filter(function (g) { return g[0] !== 'Realização'; });
   if (D.pat && D.pat.total) {
     add({ tipo: 'div', sec: SP, cor: '#f5b800', cor2: '#0b2a8f', html: function () { return ph('destaque') + '<div class="t">' + SP + '</div><div class="s">O retorno de cada marca na Supercopa 2026</div>'; } });
-    cotas.forEach(function (g) { g[2].forEach(function (x) {
+    var soP = new URLSearchParams(location.search).get('patro');
+    if (!soP) {
+      var todas = []; cotas.forEach(function (g) { g[2].forEach(function (x) { todas.push({ slug: x[0], nome: x[1], cota: g[0] }); }); });
+      var notaAv = function (k) { if (!k || !D.av) return null; var v = D.av.map(function (r) { return r[k]; }).filter(function (y) { return y != null; }); return v.length >= 5 ? { m: v.reduce(function (a, b) { return a + b; }, 0) / v.length, n: v.length } : null; };
+      var totTel = ((D.pat.telao && D.pat.telao.total) || 0);
+      add({ sec: SP, titulo: 'Exibições por marca', cor: '#0b2a8f', html: function () {
+        return arco([210, 110, 170]) + '<div class="rv-in"><h1 class="rv-h">Todas as marcas apareceram, o tempo todo</h1><p style="width:235mm">Em dois dias de jogos, os logos dos ' + todas.length + ' patrocinadores somaram <b>' + N(D.pat.total) + ' exibições</b>: ' + N(totTel) + ' no telão de LED do ginásio e ' + N(D.pat.total - totTel) + ' no app e no site oficiais. A distribuição foi equilibrada: cada marca teve entre ' + N(Math.min.apply(null, todas.map(function (t) { return exTot[t.slug] || 0; }))) + ' e ' + N(Math.max.apply(null, todas.map(function (t) { return exTot[t.slug] || 0; }))) + ' exibições.</p>'
+          + '<div class="rv-cols-3" style="margin-top:5mm;gap:4mm">' + [[N(D.pat.total), 'exibições de logos', 'todas as marcas, em 2 dias'], [N(Math.round(D.pat.total / todas.length)), 'exibições por marca', 'média de cada patrocinador'], [N(Math.round(totTel / 18)), 'exibições no telão por hora', 'em ' + 18 + ' horas de jogos na quadra principal']].map(function (k) { return '<div class="rv-kpi"><div class="n">' + k[0] + '</div><div class="l">' + k[1] + '</div><p>' + k[2] + '</p></div>'; }).join('') + '</div>'
+          + '<div class="rv-h2" style="margin-top:6mm">Exibições por marca (telão + app e site)</div>' + barrasH(todas.map(function (t) { return { l: t.nome, v: exTot[t.slug] || 0 }; }).sort(function (a, b) { return b.v - a.v; })) + '</div>';
+      } });
+      for (var pg = 0; pg < todas.length; pg += 8) (function (lote, nPg) {
+        add({ sec: SP, titulo: 'Resultado por marca' + (nPg ? ' (' + (nPg + 1) + ')' : ''), cor: '#0b2a8f', html: function () {
+          return '<div class="rv-in"><h1 class="rv-h">Resultado por marca' + (nPg ? ' · continuação' : '') + '</h1><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:4mm">' + lote.map(function (t) {
+            var tot = exTot[t.slug] || 0, tel = exTel[t.slug] || 0, pos = rankEx.indexOf(t.slug) + 1, av = AVP[t.slug], nv = av && notaAv(av[0]);
+            var st = ''; if (nv) for (var i = 1; i <= 5; i++) st += '<span style="color:' + (nv.m >= i - .25 ? '#f5b800' : '#d7deee') + '">★</span>';
+            return '<div style="background:#fff;border:.4mm solid #dfe6f5;border-radius:4mm;padding:3.5mm;display:flex;flex-direction:column;gap:1.5mm">'
+              + '<div style="height:20mm;display:flex;align-items:center;justify-content:center"><img src="' + SITE + 'novo/parceiros/' + t.slug + '.png" alt="" style="max-width:100%;max-height:100%;object-fit:contain"></div>'
+              + '<div style="font:800 7pt Barlow;letter-spacing:.1em;text-transform:uppercase;color:#b88a00">' + esc(t.cota.replace(/^Patrocinadores?\s*/, '')) + '</div><div style="font:800 11.5pt/1.05 Barlow Condensed;text-transform:uppercase;color:#0b2a8f;min-height:9mm">' + esc(t.nome) + '</div>'
+              + '<div style="font:800 22pt/1 Barlow Condensed;color:#1b52e0">' + N(tot) + '</div><div style="font-size:7.5pt;font-weight:800;text-transform:uppercase;color:#334">exibições · ' + pos + 'º de ' + rankEx.length + '</div>'
+              + '<div style="display:flex;justify-content:space-between;font-size:8pt;border-top:.3mm solid #eef2fa;padding-top:1.5mm"><span>Telão de LED</span><b>' + N(tel) + '</b></div><div style="display:flex;justify-content:space-between;font-size:8pt"><span>App e site</span><b>' + N(Math.max(0, tot - tel)) + '</b></div>'
+              + (nv ? '<div style="background:#fff8e1;border-radius:2mm;padding:1.5mm 2mm;font-size:8pt;display:flex;align-items:center;gap:2mm"><b style="font:800 14pt Barlow Condensed">' + nv.m.toFixed(1).replace('.', ',') + '</b><span style="font-size:11pt">' + st + '</span></div><div style="font-size:7pt;color:#667">nota dos atletas · ' + nv.n + ' avaliações</div>' : '')
+              + '</div>'; }).join('') + '</div><p class="rv-small" style="margin-top:4mm">Cada exibição é 1 vez que o logo apareceu numa tela: telão de LED da quadra principal, app ou site oficiais. Além disso, todas as marcas estiveram ao lado de ' + C(tot.alc) + ' visualizações no Instagram, ' + N(YTV) + ' no YouTube e de ' + V26.pessoas + ' atletas e comissões de ' + V26.estados.length + ' estados.</p></div>';
+        } });
+      })(todas.slice(pg, pg + 8), pg / 8);
+    }
+    if (soP) cotas.forEach(function (g) { g[2].forEach(function (x) {
       var slug = x[0], nome = x[1], tot = exTot[slug] || 0, tel = exTel[slug] || 0, out = Math.max(0, tot - tel), pos = rankEx.indexOf(slug) + 1, av = AVP[slug];
       add({ sec: SP, titulo: nome, slug: slug, cor: '#0b2a8f', html: function () {
         var avh = '';
@@ -281,7 +306,7 @@ function montar(D) {
   /* numeração e índice */
   var corpo = ''; var grupos = []; var cur = null;
   P.forEach(function (o, i) { o.n = i + 1; if (o.tipo === 'div') { cur = { t: o.sec, itens: [], cor: o.cor || '#1b52e0' }; grupos.push(cur); } else if (o.titulo && cur) cur.itens.push([o.titulo, o.n]); });
-  grupos.forEach(function (g) { if (g.t === SP && g.itens.length > 2) { var a = g.itens[0][1], b = g.itens[g.itens.length - 1][1]; g.itens = [[g.itens.length + ' marcas · uma página para cada', a + '–' + b]]; } });
+  grupos.forEach(function (g) { if (g.t === SP && g.itens.length > 4) { var a = g.itens[0][1], b = g.itens[g.itens.length - 1][1]; g.itens = [[g.itens.length + ' marcas · uma página para cada', a + '–' + b]]; } });
   ind.html = function () { return arco([200, 90, 180]) + '<div class="rv-in"><h1 class="rv-h" style="margin-left:30mm">Índice</h1><div class="rv-indice">' + grupos.map(function (g) { return '<div class="g" style="--gc:' + g.cor + '"><b>' + esc(g.t) + '</b>' + g.itens.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><span>' + x[1] + '</span></div>'; }).join('') + '</div>'; }).join('') + '</div></div>'; };
   P.forEach(function (o, i) {
     var tipo = o.tipo || 'std', n = i + 1;
