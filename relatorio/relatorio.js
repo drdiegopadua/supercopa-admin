@@ -96,7 +96,7 @@ var fotoSiteOLD = function (nome, estilo) { return '<figure class="rv-ph" style=
 
 /* ---------- montagem ---------- */
 function montar(D) {
-  var P = [], eco = economia(PREM), tot = {};
+  var P = [], eco = economia(PREM), tot = {}, tot_alc = function () { return tot.alc; };
   (function () { var p = PREM, va = V26.pessoas * p.alim * p.dias, vh = V26.hosped * p.hosp * p.noites, vc = V26.vis.reduce(function (t, x) { return t + p.carros * (2 * x[1] / p.kml) * p.gas; }, 0);
     var ba = 6 * PESS * p.alim * p.dias, bh = 5 * PESS * p.hosp * p.noites, bc = 5 * p.carros * (2 * 150 / p.kml) * p.gas;
     eco[5] = { a: 2026, t: 18, alimT: va + ba, hospT: vh + bh, combT: vc + bc, total: va + vh + vc + ba + bh + bc, volei: va + vh + vc, vAlim: va, vHosp: vh, vComb: vc, km: V26.vis.reduce(function (t, x) { return t + 2 * x[1] * p.carros; }, 0) }; })();
@@ -157,6 +157,11 @@ function montar(D) {
   add({ tipo: 'div', sec: S3, cor: '#7c3aed', cor2: '#22c3ee', html: function () { return ph('galeria') + '<div class="t">' + S3 + '</div><div class="s">Instagram, site e aplicativo</div>'; } });
   add({ sec: S3, titulo: 'Instagram', cor: '#7c3aed', html: function () {
     return arco([200, -60, 160]) + '<div class="rv-in"><h1 class="rv-h">Instagram: alcance que explode</h1><div style="display:grid;grid-template-columns:1fr 94mm;gap:12mm"><div><p class="rv-lead">De 5 mil para 880 mil visualizações em quatro anos.</p><div class="rv-h2">Visualizações da página por edição</div>' + bars(ALCANCE.map(function (v, i) { return { l: ANOS[i], v: v, hi: i === 4 }; }), { fmt: C, h: 56 }) + '</div><div><div class="rv-kpi"><div class="n">' + C(tot.alc) + '</div><div class="l">visualizações acumuladas</div><p>de 2021 até hoje · +' + C(ALC26) + ' só em 2026</p></div><div class="rv-kpi" style="margin-top:4mm"><div class="n">' + N(ALCANCE[4] / ALCANCE[0]) + '×</div><div class="l">crescimento 2021 → 2025</div><p>' + C(ALCANCE[0]) + ' em 2021 · ' + C(ALCANCE[4]) + ' em 2025</p></div><div class="rv-kpi" style="margin-top:4mm"><div class="n">+' + Math.round((ALCANCE[4] / ALCANCE[3] - 1) * 100) + '%</div><div class="l">de 2024 para 2025</div><p>' + C(ALCANCE[3]) + ' para ' + C(ALCANCE[4]) + '</p></div></div></div></div><div class="rv-nota">Números de alcance informados pela organização a partir das estatísticas do perfil oficial no Instagram. 2026: ' + C(ALC26) + ' visualizações até 02/12, com o ano ainda em andamento.</div>'; } });
+  add({ sec: S3, titulo: 'Na imprensa', cor: '#7c3aed', html: function () {
+    return arco([190, 100, 170]) + '<div class="rv-in"><h1 class="rv-h">Na imprensa</h1><p style="width:230mm">A Supercopa 2026 virou pauta antes mesmo da bola subir: o portal regional Montanhas Capixabas publicou matéria completa no site e no Instagram na semana do evento.</p>'
+      + '<div class="rv-cols" style="margin-top:7mm;gap:8mm;align-items:stretch"><div class="rv-card" style="background:#fff;border:.4mm solid #dfe6f5"><div style="font:800 9pt Barlow;letter-spacing:.12em;text-transform:uppercase;color:#7c3aed">Montanhas Capixabas · portal · Esportes</div><div class="rv-h2" style="font-size:19pt;line-height:1.05;margin:3mm 0">Supercopa reúne 12 equipes de vôlei e estreia basquete em Afonso Cláudio</div><p style="font-size:9.5pt">Publicada em 23/11/2026. A matéria apresenta a 6ª edição, as 12 equipes de vôlei em quatro grupos, a estreia do basquete, a entrada gratuita, a premiação em dinheiro e o histórico de campeões.</p><p style="font-size:9.5pt;border-left:1mm solid #f5b800;padding-left:4mm;font-style:italic">“Nasceu de um sonho. É uma grande responsabilidade, mas, acima de tudo, uma realização pessoal.” · Diêgo Padua, idealizador</p><p class="rv-small">montanhascapixabas.com.br</p></div>'
+      + '<div class="rv-card" style="background:#fff;border:.4mm solid #dfe6f5"><div style="font:800 9pt Barlow;letter-spacing:.12em;text-transform:uppercase;color:#7c3aed">Instagram · @montanhas.capixabas</div><div class="rv-h2" style="font-size:15pt;line-height:1.15;margin:3mm 0">“Afonso Cláudio recebe, nos dias 28 e 29 de novembro, a sexta edição da Supercopa AFC.”</div><p style="font-size:9.5pt">O post destaca as 12 equipes, a estreia do basquete, as quadras Eurico Vieira de Rezende e Anadir Barone, a entrada gratuita e que o evento movimenta o comércio e o turismo local com a chegada de atletas de diferentes municípios.</p><p class="rv-small">Publicado em 23/11/2026</p></div></div></div>';
+  } });
   add({ tipo: 'cor', sec: S3, titulo: 'Site e aplicativo', cor: '#1b52e0', html: function () {
     var meses = D.meses && D.meses.length ? D.meses : null;
     var kp = [];
@@ -239,6 +244,31 @@ function montar(D) {
       + cit.map(function (t) { return '<p style="break-inside:avoid;margin:0 0 3.5mm;font-size:10pt;line-height:1.45;border-left:1mm solid #f5b800;padding-left:4mm">“' + esc(t.replace(/\s+/g, ' ').slice(0, 300)) + '”</p>'; }).join('') + '</div></div>';
   } });
 
+
+  /* Resultado por patrocinador (uma página para cada; ?patro=slug gera só a dele) */
+  var SP = 'Resultado por patrocinador', AVP = { 'coroa-instituto': ['bebidas_coroa', 'Bebidas da Coroa'], 'express-pizzas-e-lanches': ['pizzaria_express', 'Pizzaria Express'] };
+  var exTot = {}, exTel = {}; ((D.pat && D.pat.porPatrocinador) || []).forEach(function (x) { exTot[x.patrocinador] = +x.n; }); ((D.pat && D.pat.telao && D.pat.telao.porPatrocinador) || []).forEach(function (x) { exTel[x.patrocinador] = +x.n; });
+  var rankEx = Object.keys(exTot).sort(function (a, b) { return exTot[b] - exTot[a]; });
+  var cotas = PARC.filter(function (g) { return g[0] !== 'Realização'; });
+  if (D.pat && D.pat.total) {
+    add({ tipo: 'div', sec: SP, cor: '#f5b800', cor2: '#0b2a8f', html: function () { return ph('destaque') + '<div class="t">' + SP + '</div><div class="s">O retorno de cada marca na Supercopa 2026</div>'; } });
+    cotas.forEach(function (g) { g[2].forEach(function (x) {
+      var slug = x[0], nome = x[1], tot = exTot[slug] || 0, tel = exTel[slug] || 0, out = Math.max(0, tot - tel), pos = rankEx.indexOf(slug) + 1, av = AVP[slug];
+      add({ sec: SP, titulo: nome, slug: slug, cor: '#0b2a8f', html: function () {
+        var avh = '';
+        if (av && D.av && D.av.length) { var v = D.av.map(function (r) { return r[av[0]]; }).filter(function (y) { return y != null; });
+          if (v.length >= 5) { var m = v.reduce(function (a, b) { return a + b; }, 0) / v.length, st = ''; for (var i = 1; i <= 5; i++) st += '<span style="color:' + (m >= i - .25 ? '#f5b800' : '#d7deee') + '">★</span>';
+            avh = '<div class="rv-kpi" style="margin-top:5mm;background:#fff8e1"><div class="l">Avaliação dos atletas · ' + av[1] + '</div><div style="display:flex;align-items:center;gap:4mm"><div class="n">' + m.toFixed(1).replace('.', ',') + '</div><div style="font-size:22pt;letter-spacing:1mm">' + st + '</div></div><p>' + v.length + ' avaliações no formulário pós-evento, de 1 a 5 estrelas</p></div>'; } }
+        return arco([210, 110, 170]) + '<div class="rv-in"><div style="display:grid;grid-template-columns:88mm 1fr;gap:12mm;align-items:start">'
+          + '<div><div style="background:#fff;border:.4mm solid #dfe6f5;border-radius:5mm;height:62mm;display:flex;align-items:center;justify-content:center;padding:6mm"><img src="' + SITE + 'novo/parceiros/' + slug + '.png" alt="" style="max-width:100%;max-height:100%;object-fit:contain"></div>'
+          + '<div style="margin-top:4mm;font:800 9pt Barlow;letter-spacing:.12em;text-transform:uppercase;color:#f5b800">' + esc(g[0]) + '</div><div class="rv-h2" style="font-size:20pt;line-height:1.05;margin-top:1mm">' + esc(nome) + '</div>' + avh + '</div>'
+          + '<div><h1 class="rv-h" style="margin-top:0">Sua marca na Supercopa 2026</h1><p style="margin-top:2mm">Cada exibição conta 1 vez que o logo apareceu numa tela: no telão de LED do ginásio, durante os jogos, ou no celular e no computador do público, no app e no site oficiais.</p>'
+          + '<div class="rv-cols-3" style="margin-top:5mm;gap:4mm"><div class="rv-kpi"><div class="n">' + N(tot) + '</div><div class="l">exibições do seu logo</div><p>' + (pos ? pos + 'º entre ' + rankEx.length + ' marcas' : 'em 2 dias de evento') + '</p></div><div class="rv-kpi"><div class="n">' + N(tel) + '</div><div class="l">no telão de LED</div><p>quadra principal, durante os jogos</p></div><div class="rv-kpi"><div class="n">' + N(out) + '</div><div class="l">no app e no site</div><p>na tela de atletas e público</p></div></div>'
+          + '<div class="rv-h2" style="margin-top:7mm">Ao lado da sua marca</div><div class="rv-cols-4" style="margin-top:2mm;gap:4mm">' + [[C(tot_alc()), 'visualizações no Instagram'], [N(YTV), 'visualizações no YouTube'], [V26.pessoas, 'atletas e comissões'], [V26.equipes + ' · ' + V26.estados.length, 'equipes · estados']].map(function (k) { return '<div class="rv-kpi" style="padding:4mm"><div class="n" style="font-size:24pt">' + k[0] + '</div><div class="l">' + k[1] + '</div></div>'; }).join('') + '</div>'
+          + '<p class="rv-small" style="margin-top:5mm">O maior campeonato de vôlei amador do Espírito Santo: 77% dos atletas apontam a Supercopa como a melhor estrutura do estado.</p></div></div></div>';
+      } });
+    }); });
+  }
   /* Parceiros */
   var S6 = 'Parceiros';
   add({ sec: S6, titulo: 'Quem apoia a Supercopa', cor: '#0b2a8f', html: function () {
@@ -246,9 +276,12 @@ function montar(D) {
 
   add({ tipo: 'fim', html: function () { return '<div class="orb" style="width:180mm;height:180mm;left:-50mm;top:-60mm"></div><div class="orb" style="width:120mm;height:120mm;right:-30mm;bottom:-40mm"></div><div style="position:relative"><img src="' + SITE + 'novo/logo-branco.png" alt=""><div class="m">Obrigado a todos<br>que fazem a Supercopa</div><div class="u">supercopaafc.com.br · @supercopaafc</div></div>'; } });
 
+  var soPatro = new URLSearchParams(location.search).get('patro');
+  if (soPatro) P = P.filter(function (o) { return o.tipo === 'capa' || o.tipo === 'fim' || o.titulo === 'A maior do Espírito Santo' || o.titulo === 'A melhor estrutura do Espírito Santo' || o.slug === soPatro; });
   /* numeração e índice */
   var corpo = ''; var grupos = []; var cur = null;
   P.forEach(function (o, i) { o.n = i + 1; if (o.tipo === 'div') { cur = { t: o.sec, itens: [], cor: o.cor || '#1b52e0' }; grupos.push(cur); } else if (o.titulo && cur) cur.itens.push([o.titulo, o.n]); });
+  grupos.forEach(function (g) { if (g.t === SP && g.itens.length > 2) { var a = g.itens[0][1], b = g.itens[g.itens.length - 1][1]; g.itens = [[g.itens.length + ' marcas · uma página para cada', a + '–' + b]]; } });
   ind.html = function () { return arco([200, 90, 180]) + '<div class="rv-in"><h1 class="rv-h" style="margin-left:30mm">Índice</h1><div class="rv-indice">' + grupos.map(function (g) { return '<div class="g" style="--gc:' + g.cor + '"><b>' + esc(g.t) + '</b>' + g.itens.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><span>' + x[1] + '</span></div>'; }).join('') + '</div>'; }).join('') + '</div></div>'; };
   P.forEach(function (o, i) {
     var tipo = o.tipo || 'std', n = i + 1;
