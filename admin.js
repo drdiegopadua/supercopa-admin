@@ -47,8 +47,8 @@ $('lo').addEventListener('click',function(){ss('sca_auth',null);ls('sca_auth',nu
 (function(){var s=ss('sca_auth')||ls('sca_auth');if(s){try{var a=JSON.parse(s);entrar(a.usuario,a.senha,!!ls('sca_auth'),true)}catch(e){}}})();
 
 /* ---------- navegação ---------- */
-var ICONS={placar:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M7 10v4M17 10v4"/>',telao:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',galeria:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',zap:'<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>',avaliacao:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',relatorios:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',painel:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',elencos:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 010 5.6M18 14.5c2 .6 3.5 2.6 3.5 5.5"/>',noticias:'<path d="M5 4h11v16H5zM16 8h3v12H8M8 8h5M8 12h5"/>',push:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/>',saude:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',premios:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8"/>',mais:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
-var TABS=[['painel','Painel'],['elencos','Elencos'],['noticias','Notícias'],['push','Push'],['saude','Saúde'],['premios','Prêmios'],['relatorios','Relatórios'],['avaliacao','Avaliação'],['zap','WhatsApp'],['chat','Chat'],['placar','Placar'],['telao','Telão'],['galeria','Galeria'],['mais','Mais']];
+var ICONS={placar:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M7 10v4M17 10v4"/>',telao:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',galeria:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',zap:'<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>',interesse:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',avaliacao:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',relatorios:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',painel:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',elencos:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 010 5.6M18 14.5c2 .6 3.5 2.6 3.5 5.5"/>',noticias:'<path d="M5 4h11v16H5zM16 8h3v12H8M8 8h5M8 12h5"/>',push:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/>',saude:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',premios:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8"/>',mais:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+var TABS=[['painel','Painel'],['elencos','Elencos'],['noticias','Notícias'],['push','Push'],['saude','Saúde'],['premios','Prêmios'],['relatorios','Relatórios'],['avaliacao','Avaliação'],['interesse','Interesse 2027'],['zap','WhatsApp'],['chat','Chat'],['placar','Placar'],['telao','Telão'],['galeria','Galeria'],['mais','Mais']];
 var MAIN=['painel','elencos','noticias','zap'];
 var SVG=function(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+k+'</svg>'};
 var IMENU='<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>';
@@ -66,7 +66,7 @@ $('nav').addEventListener('click',function(e){var b=e.target.closest('button');i
 $('rf').addEventListener('click',function(){LOADED[TAB]=false;ir(TAB,true)});
 function ir(t,force){TAB=t;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.id==='t-'+t)});document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});var nm2=$('nmais');if(nm2)nm2.classList.toggle('on',MAIN.indexOf(t)<0);
  var nm=TABS.filter(function(x){return x[0]===t})[0][1];$('tt').firstChild.nodeValue=nm;ss('sca_tab',t);window.scrollTo(0,0);
- if(!LOADED[t]||force){LOADED[t]=true;var rb=$('rf');rb.classList.add('spin');Promise.resolve(({painel:pPainel,elencos:pElencos,noticias:pNoticias,push:pPush,saude:pSaude,premios:pPremios,relatorios:pRelatorios,avaliacao:pAvaliacao,zap:pZap,chat:pChat,placar:pPlacar,telao:pTelao,galeria:pGaleria,mais:pMais})[t]()).catch(function(e){$('t-'+t).innerHTML='<div class="al er"><div><b>Erro</b>'+esc(e.message||e)+'</div></div>'}).then(function(){rb.classList.remove('spin');$('ts').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})})}}
+ if(!LOADED[t]||force){LOADED[t]=true;var rb=$('rf');rb.classList.add('spin');Promise.resolve(({painel:pPainel,elencos:pElencos,noticias:pNoticias,push:pPush,saude:pSaude,premios:pPremios,relatorios:pRelatorios,avaliacao:pAvaliacao,interesse:pInteresse,zap:pZap,chat:pChat,placar:pPlacar,telao:pTelao,galeria:pGaleria,mais:pMais})[t]()).catch(function(e){$('t-'+t).innerHTML='<div class="al er"><div><b>Erro</b>'+esc(e.message||e)+'</div></div>'}).then(function(){rb.classList.remove('spin');$('ts').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})})}}
 function iniciar(){var h=location.hash==='#zap';ir(h?'zap':(ss('sca_tab')||'painel'));zLiga()}
 
 /* ---------- PAINEL ---------- */
@@ -707,6 +707,35 @@ function avLiga(){
   var q=function(v){v=v==null?'':String(v);return '"'+v.replace(/"/g,'""')+'"'};
   var rows=[C.map(function(c){return q(c[1])}).join(';')].concat(AV_ALL.map(function(r){return C.map(function(c){return q(c[0]==='criado_em'?new Date(r[c[0]]).toLocaleString('pt-BR'):r[c[0]])}).join(';')}));
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='avaliacao-supercopa-2026.csv';document.body.appendChild(a);a.click();a.remove()};
+}
+/* ---------- INTERESSE 2027 (pré-inscrição: supercopaafc.com.br/#2027) ---------- */
+var IN_ALL=[],IN_F='',IN_LINK='https://www.supercopaafc.com.br/#2027';
+function pInteresse(){var el=$('t-interesse');el.innerHTML=skel();
+ return post('interesse2027Lista',{}).then(function(r){if(!r||!r.ok){el.innerHTML='<div class="al er"><div><b>Erro</b>'+esc((r&&r.erro)||'Não foi possível carregar.')+'</div></div>';return}IN_ALL=(r.lista||[]).slice().reverse();inRender()})}
+function inRender(){
+ var el=$('t-interesse'),L=IN_ALL.filter(function(x){return !IN_F||x.modalidade===IN_F});
+ var mods={},ufs={},pes=0,hosp=0;IN_ALL.forEach(function(x){mods[x.modalidade]=(mods[x.modalidade]||0)+1;ufs[x.uf]=(ufs[x.uf]||0)+1;pes+=(+x.pessoas||0);if(x.hospedagem==='Sim')hosp+=(+x.pessoas||0)});
+ var h='<div class="sec"><h2>Supercopa 2027</h2><small>lista de interesse das equipes</small></div>'
+  +'<div class="card"><p class="mut">Link da pré-inscrição para divulgar:</p><p style="margin:6px 0 10px;word-break:break-all"><b>'+IN_LINK+'</b></p><div class="btns"><button class="btn gh sm" id="in-cp">Copiar link</button><a class="btn gh sm" href="'+IN_LINK+'" target="_blank" rel="noopener">Abrir página</a>'+(IN_ALL.length?'<button class="btn gh sm" id="in-csv">Baixar planilha</button>':'')+'</div></div>';
+ if(!IN_ALL.length){el.innerHTML=h+'<div class="card" style="margin-top:12px"><p class="empty">Nenhuma equipe na lista ainda.</p></div>';inLiga();return}
+ h+='<div class="grid kp" style="margin-top:12px">'+kpi(IN_ALL.length,'equipes interessadas')+kpi(pes||'—','pessoas previstas','atletas + comissão')+kpi(hosp||'—','precisam de alojamento','pessoas')+kpi(Object.keys(ufs).length,'estados',Object.keys(ufs).join(', '))+'</div>';
+ h+='<div class="btns" style="margin:12px 0"><button class="btn sm'+(IN_F?' gh':'')+'" data-in="">Todas ('+IN_ALL.length+')</button>'+Object.keys(mods).sort().map(function(m){return '<button class="btn sm'+(IN_F===m?'':' gh')+'" data-in="'+esc(m)+'">'+esc(m)+' ('+mods[m]+')</button>'}).join('')+'</div>';
+ h+=L.map(function(x){var w=String(x.whatsapp||'').replace(/\D/g,'');if(w.length<=11)w='55'+w;
+  return '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><b style="font-size:17px">'+esc(x.equipe)+'</b><div class="mut">'+esc(x.cidade)+'/'+esc(x.uf)+' · '+esc(x.modalidade)+(x.participou==='Sim'?' · já jogou':'')+'</div></div><small class="mut">'+new Date(x.criado_em).toLocaleDateString('pt-BR')+'</small></div>'
+  +'<p style="margin:8px 0 0">'+esc(x.responsavel)+' · <b>'+esc(x.whatsapp)+'</b>'+(x.instagram?' · '+esc(x.instagram):'')+'</p>'
+  +((x.pessoas||x.hospedagem)?'<p class="mut" style="margin:4px 0 0">'+(x.pessoas?x.pessoas+' pessoas':'')+(x.hospedagem?' · alojamento: '+esc(x.hospedagem):'')+'</p>':'')
+  +(x.mensagem?'<p style="margin:6px 0 0;font-style:italic">“'+esc(x.mensagem)+'”</p>':'')
+  +'<div class="btns" style="margin-top:10px"><a class="btn sm" href="https://wa.me/'+w+'" target="_blank" rel="noopener">WhatsApp</a></div></div>'}).join('');
+ el.innerHTML=h;inLiga();
+}
+function inLiga(){
+ var c=$('in-cp');if(c)c.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(IN_LINK):Promise.reject()).then(function(){toast('Link copiado')}).catch(function(){toast('Copie manualmente: '+IN_LINK)})};
+ document.querySelectorAll('[data-in]').forEach(function(b){b.onclick=function(){IN_F=b.dataset.in;inRender()}});
+ var x=$('in-csv');if(x)x.onclick=function(){
+  var C=[['criado_em','Data'],['equipe','Equipe'],['cidade','Cidade'],['uf','UF'],['modalidade','Modalidade'],['responsavel','Responsável'],['whatsapp','WhatsApp'],['instagram','Instagram'],['participou','Já jogou'],['pessoas','Pessoas'],['hospedagem','Alojamento'],['mensagem','Recado']];
+  var q=function(v){v=v==null?'':String(v);return '"'+v.replace(/"/g,'""')+'"'};
+  var rows=[C.map(function(c){return q(c[1])}).join(';')].concat(IN_ALL.map(function(r){return C.map(function(c){return q(c[0]==='criado_em'?new Date(r[c[0]]).toLocaleString('pt-BR'):r[c[0]])}).join(';')}));
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='interesse-supercopa-2027.csv';document.body.appendChild(a);a.click();a.remove()};
 }
 /* ---------- Voucher da comissão organizadora (2 pizzas): QR gerado aqui, lido na pizzaria ---------- */
 function vcSheet(html){var o=document.getElementById('vcO');if(o)o.remove();o=document.createElement('div');o.id='vcO';o.className='cropm';o.innerHTML='<div class="cp" style="background:#fff;color:#0a1640;border-radius:22px;padding:22px 18px;gap:10px">'+html+'</div>';document.body.appendChild(o);return o}
